@@ -1,0 +1,34 @@
+name: Report a plugin
+description: Tell us about a listed plugin that is harmful, broken or misleading.
+title: "Report: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not include passwords, keys or private data. For a security problem, use "Report a vulnerability" on the Security tab instead.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID
+      placeholder: notes
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What is wrong?
+      options:
+        - Harmful code
+        - Pretends to be another author or product
+        - Broken or does not install
+        - Misleading listing
+        - Copyright or licence problem
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see?
+      description: Include the version, the steps and any links that help.
+    validations:
+      required: true

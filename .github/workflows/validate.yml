@@ -1,0 +1,70 @@
+name: Validate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  listing:
+    name: Listing
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the checks from main
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: tools
+          persist-credentials: false
+      - name: Get the submission
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: submission
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: tools
+      - name: Check who can change this listing
+        working-directory: tools
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          node scripts/check-pull-request.mjs --root ../submission \
+            --base "$BASE" --author "$AUTHOR" --association "$ASSOCIATION"
+      - name: Check the listing files
+        if: ${{ !cancelled() }}
+        working-directory: tools
+        run: node scripts/build.mjs --root ../submission
+      - name: Check the released plugin
+        if: ${{ !cancelled() }}
+        working-directory: tools
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-sources.mjs --root ../submission --base "$BASE"
+
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
