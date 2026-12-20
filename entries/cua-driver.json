@@ -2,19 +2,27 @@
   "id": "cua-driver",
   "displayName": "Cua Driver",
   "description": "Lets agents see and operate desktop apps and Chromium browsers in the background, on the machine that runs the thread. You choose which providers use it and which keep their own computer use. Requires Cua Driver on each machine you want to control.",
-  "icon": { "url": "./icons/cua-driver-122e4a7b.svg" },
-  "tags": ["computer-use", "desktop-automation", "browser", "cua", "agent-tools"],
+  "icon": {
+    "url": "./icons/cua-driver-122e4a7b.svg"
+  },
+  "tags": [
+    "computer-use",
+    "desktop-automation",
+    "browser",
+    "cua",
+    "agent-tools"
+  ],
   "author": {
     "name": "Juan Bermudez",
     "github": "juanbermudez",
     "url": "https://github.com/juanbermudez"
   },
-  "category": "agents-and-providers",
+  "category": "not-a-category",
   "overview": "./overview/cua-driver.md",
   "source": {
     "git": {
       "url": "https://github.com/juanbermudez/bb-plugin-cua-driver.git",
-      "range": "^0.1.0"
+      "range": "^99.0.0"
     }
   }
 }
