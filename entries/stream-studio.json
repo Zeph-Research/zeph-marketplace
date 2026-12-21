@@ -1,0 +1,24 @@
+{
+  "id": "stream-studio",
+  "displayName": "Machine A Stream Studio",
+  "description": "Rehearse a stream, switch scenes, and mark cuts from Zeph. Use the Control Room to preview changes before they go on air. Live capture requires OBS Studio. Hardware controls require Stream Deck 7.1 or later and the Stream Deck + companion.",
+  "icon": "Megaphone02",
+  "tags": ["streaming", "obs", "stream-deck", "twitch", "video"],
+  "author": {
+    "name": "Juan Bermudez",
+    "github": "juanbermudez",
+    "url": "https://github.com/juanbermudez"
+  },
+  "category": "tasks-and-workflows",
+  "screenshots": [
+    "./screenshots/stream-studio/control-room.png",
+    "./screenshots/stream-studio/deck-templates.png"
+  ],
+  "overview": "./overview/stream-studio.md",
+  "source": {
+    "git": {
+      "url": "https://github.com/juanbermudez/bb-plugin-stream-studio.git",
+      "range": "^0.1.0"
+    }
+  }
+}
